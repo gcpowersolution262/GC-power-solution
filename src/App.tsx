@@ -8,8 +8,21 @@ import { ServicesPage } from './components/ServicesPage.tsx';
 import { WhatsAppFloat } from './components/WhatsAppFloat.tsx';
 import type { RequirementType } from './types/enquiry.ts';
 
+function getInitialView(): 'public' | 'services' | 'admin' {
+  if (typeof window === 'undefined') return 'public';
+  const path = window.location.pathname.toLowerCase();
+  const hash = window.location.hash.toLowerCase();
+  if (path === '/admin' || path === '/staff' || hash === '#admin' || hash === '#staff') {
+    return 'admin';
+  }
+  if (path === '/services' || hash === '#services') {
+    return 'services';
+  }
+  return 'public';
+}
+
 export default function App() {
-  const [activeView, setActiveView] = useState<'public' | 'services' | 'admin'>('public');
+  const [activeView, setActiveView] = useState<'public' | 'services' | 'admin'>(getInitialView);
   const [selectedRequirement, setSelectedRequirement] = useState<RequirementType>(
     'Diesel Generator Rental'
   );

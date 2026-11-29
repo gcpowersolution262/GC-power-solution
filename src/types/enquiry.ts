@@ -204,3 +204,15 @@ export interface EnquirySubmissionResponse {
   enquiry: EnquiryRecord;
   notificationSent: boolean;
 }
+
+export type StaffRole = 'admin' | 'staff';
+
+export interface StaffAccount {
+  id: string;
+  username: string;
+  fullName: string;
+  role: StaffRole;
+  active: boolean;
+  createdAt: string;
+  lastLoginAt: string | null;
+}

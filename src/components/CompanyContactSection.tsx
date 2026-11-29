@@ -6,7 +6,7 @@ import {
 } from '../utils/whatsapp.ts';
 
 interface CompanyContactSectionProps {
-  onOpenAdmin: () => void;
+  onOpenAdmin?: () => void;
 }
 
 export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProps) {
@@ -90,14 +90,16 @@ export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProp
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenAdmin}
-            className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer"
-          >
-            <ShieldCheck className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
-            <span>Administrator Dashboard</span>
-          </button>
+          {onOpenAdmin && (
+            <button
+              type="button"
+              onClick={onOpenAdmin}
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
+              <span>Admin Panel</span>
+            </button>
+          )}
         </div>
       </div>
     </footer>
