@@ -1,0 +1,6 @@
+{
+  "name": "GC POWER SOLUTION — Diesel Generator Rental & Service",
+  "description": "Industrial Diesel Generator Rental (5 KVA to 62 KVA), Service, Repair, AMC & Installation Enquiry Portal for GC POWER SOLUTION (5 KVA to 500 KVA). Call 08310787170.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
