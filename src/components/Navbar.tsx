@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Lock, Menu, Phone, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
 import { COMPANY_PHONE_DISPLAY } from '../utils/whatsapp.ts';
 
 interface NavbarProps {
@@ -71,18 +71,6 @@ export function Navbar({ activeView, onNavigateView }: NavbarProps) {
           >
             Contact
           </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick('admin')}
-            className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
-              activeView === 'admin'
-                ? 'text-orange-400 border-orange-500'
-                : 'border-transparent hover:text-white hover:border-orange-500'
-            }`}
-          >
-            <Lock className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
-            <span>Admin Panel</span>
-          </button>
         </nav>
 
         {/* Zone 3: Primary Action */}
@@ -141,18 +129,6 @@ export function Navbar({ activeView, onNavigateView }: NavbarProps) {
             className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 rounded-md"
           >
             Contact
-          </button>
-          <button
-            type="button"
-            onClick={() => handleNavClick('admin')}
-            className={`flex items-center gap-2 w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${
-              activeView === 'admin'
-                ? 'text-orange-400 bg-slate-800/70'
-                : 'text-slate-200 hover:bg-slate-800'
-            }`}
-          >
-            <Lock className="w-4 h-4 text-orange-400" aria-hidden="true" />
-            <span>Admin Panel</span>
           </button>
           <a
             href={`tel:${COMPANY_PHONE_DISPLAY}`}
