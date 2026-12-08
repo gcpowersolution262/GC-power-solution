@@ -34,6 +34,8 @@ import {
 interface EnquiryFormProps {
   selectedRequirement: RequirementType;
   onChangeRequirement: (req: RequirementType) => void;
+  selectedCapacity?: GeneratorCapacity;
+  onChangeCapacity?: (cap: GeneratorCapacity) => void;
 }
 
 interface PendingPhoto {
@@ -64,10 +66,12 @@ const LABEL_CLASS = 'block text-sm font-medium text-slate-800 mb-1.5';
 export function EnquiryForm({
   selectedRequirement,
   onChangeRequirement,
+  selectedCapacity,
+  onChangeCapacity,
 }: EnquiryFormProps) {
   const [customer, setCustomer] = useState<CustomerInfo>(INITIAL_CUSTOMER);
   const [sameAsMobile, setSameAsMobile] = useState(true);
-  const [capacity, setCapacity] = useState<GeneratorCapacity>('25 KVA');
+  const [capacity, setCapacity] = useState<GeneratorCapacity>(selectedCapacity ?? '25 KVA');
   const [customCapacity, setCustomCapacity] = useState('');
 
   // Rental State
@@ -131,6 +135,13 @@ export function EnquiryForm({
   const [submitError, setSubmitError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submittedEnquiry, setSubmittedEnquiry] = useState<EnquiryRecord | null>(null);
+
+  // Sync external selectedCapacity prop when passed from Fleet page
+  useEffect(() => {
+    if (selectedCapacity) {
+      setCapacity(selectedCapacity);
+    }
+  }, [selectedCapacity]);
 
   // Sync capacity into conditional sections when changed
   useEffect(() => {
@@ -783,7 +794,11 @@ export function EnquiryForm({
                 <select
                   id="generatorCapacity"
                   value={capacity}
-                  onChange={(e) => setCapacity(e.target.value as GeneratorCapacity)}
+                  onChange={(e) => {
+                    const nextCap = e.target.value as GeneratorCapacity;
+                    setCapacity(nextCap);
+                    onChangeCapacity?.(nextCap);
+                  }}
                   className={INPUT_CLASS}
                 >
                   {GENERATOR_CAPACITIES.map((cap) => (

@@ -3,14 +3,20 @@ import { Menu, Phone, X } from 'lucide-react';
 import { COMPANY_PHONE_DISPLAY } from '../utils/whatsapp.ts';
 
 interface NavbarProps {
-  activeView: 'public' | 'services' | 'admin';
-  onNavigateView: (view: 'public' | 'services' | 'admin', sectionId?: string) => void;
+  activeView: 'public' | 'services' | 'fleet' | 'enquiry' | 'contact' | 'admin';
+  onNavigateView: (
+    view: 'public' | 'services' | 'fleet' | 'enquiry' | 'contact' | 'admin',
+    sectionId?: string
+  ) => void;
 }
 
 export function Navbar({ activeView, onNavigateView }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (view: 'public' | 'services' | 'admin', sectionId?: string) => {
+  const handleNavClick = (
+    view: 'public' | 'services' | 'fleet' | 'enquiry' | 'contact' | 'admin',
+    sectionId?: string
+  ) => {
     setMobileMenuOpen(false);
     onNavigateView(view, sectionId);
   };
@@ -52,22 +58,34 @@ export function Navbar({ activeView, onNavigateView }: NavbarProps) {
           </button>
           <button
             type="button"
-            onClick={() => handleNavClick('public', 'fleet')}
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-white hover:border-orange-500 transition-colors cursor-pointer"
+            onClick={() => handleNavClick('fleet')}
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+              activeView === 'fleet'
+                ? 'text-orange-400 border-orange-500'
+                : 'border-transparent hover:text-white hover:border-orange-500'
+            }`}
           >
             Rental Fleet
           </button>
           <button
             type="button"
-            onClick={() => handleNavClick('public', 'enquiry-form')}
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-white hover:border-orange-500 transition-colors cursor-pointer"
+            onClick={() => handleNavClick('enquiry')}
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+              activeView === 'enquiry'
+                ? 'text-orange-400 border-orange-500'
+                : 'border-transparent hover:text-white hover:border-orange-500'
+            }`}
           >
             Enquiry Form
           </button>
           <button
             type="button"
-            onClick={() => handleNavClick('public', 'contact')}
-            className="whitespace-nowrap shrink-0 py-1 border-b-2 border-transparent hover:text-white hover:border-orange-500 transition-colors cursor-pointer"
+            onClick={() => handleNavClick('contact')}
+            className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+              activeView === 'contact'
+                ? 'text-orange-400 border-orange-500'
+                : 'border-transparent hover:text-white hover:border-orange-500'
+            }`}
           >
             Contact
           </button>
@@ -111,22 +129,34 @@ export function Navbar({ activeView, onNavigateView }: NavbarProps) {
           </button>
           <button
             type="button"
-            onClick={() => handleNavClick('public', 'fleet')}
-            className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 rounded-md"
+            onClick={() => handleNavClick('fleet')}
+            className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${
+              activeView === 'fleet'
+                ? 'text-orange-400 bg-slate-800/70'
+                : 'text-slate-200 hover:bg-slate-800'
+            }`}
           >
             Rental Fleet
           </button>
           <button
             type="button"
-            onClick={() => handleNavClick('public', 'enquiry-form')}
-            className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 rounded-md"
+            onClick={() => handleNavClick('enquiry')}
+            className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${
+              activeView === 'enquiry'
+                ? 'text-orange-400 bg-slate-800/70'
+                : 'text-slate-200 hover:bg-slate-800'
+            }`}
           >
             Enquiry Form
           </button>
           <button
             type="button"
-            onClick={() => handleNavClick('public', 'contact')}
-            className="block w-full text-left px-3 py-2.5 text-sm font-medium text-slate-200 hover:bg-slate-800 rounded-md"
+            onClick={() => handleNavClick('contact')}
+            className={`block w-full text-left px-3 py-2.5 text-sm font-medium rounded-md ${
+              activeView === 'contact'
+                ? 'text-orange-400 bg-slate-800/70'
+                : 'text-slate-200 hover:bg-slate-800'
+            }`}
           >
             Contact
           </button>

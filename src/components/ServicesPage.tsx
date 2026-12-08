@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check, MessageCircle, Phone } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from 'lucide-react';
 import {
   GENERATOR_CAPACITIES,
   GENERATOR_MAKES,
@@ -14,8 +14,11 @@ interface ServicesPageProps {
   onBackHome: () => void;
 }
 
+type ServiceCategory = 'All' | 'Rental & Sales' | 'Service & AMC' | 'Installation & Testing';
+
 interface ServiceItem {
   code: string;
+  category: Exclude<ServiceCategory, 'All'>;
   requirement: RequirementType;
   range: string;
   summary: string;
@@ -25,6 +28,7 @@ interface ServiceItem {
 const SERVICE_CATALOG: ServiceItem[] = [
   {
     code: '01',
+    category: 'Rental & Sales',
     requirement: 'Diesel Generator Rental',
     range: '5 KVA – 62 KVA',
     summary:
@@ -37,6 +41,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
   {
     code: '02',
+    category: 'Service & AMC',
     requirement: 'Diesel Generator Service & Repair',
     range: '5 KVA – 500 KVA',
     summary:
@@ -49,6 +54,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
   {
     code: '03',
+    category: 'Service & AMC',
     requirement: 'Annual Maintenance Contract (AMC)',
     range: '5 KVA – 500 KVA',
     summary:
@@ -61,6 +67,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
   {
     code: '04',
+    category: 'Installation & Testing',
     requirement: 'DG Installation & Commissioning',
     range: '5 KVA – 500 KVA',
     summary:
@@ -73,6 +80,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
   {
     code: '05',
+    category: 'Installation & Testing',
     requirement: 'DG Shifting & Transportation',
     range: '5 KVA – 500 KVA',
     summary:
@@ -85,6 +93,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
   {
     code: '06',
+    category: 'Installation & Testing',
     requirement: 'DG Load Testing',
     range: '5 KVA – 500 KVA',
     summary:
@@ -97,6 +106,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
   {
     code: '07',
+    category: 'Service & AMC',
     requirement: 'DG Spare Parts Supply',
     range: 'All Major OEMs',
     summary:
@@ -109,6 +119,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
   {
     code: '08',
+    category: 'Service & AMC',
     requirement: 'Emergency Breakdown Service',
     range: '24/7 Dispatch',
     summary:
@@ -121,6 +132,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
   {
     code: '09',
+    category: 'Rental & Sales',
     requirement: 'DG Set Sales & Purchase',
     range: '5 KVA – 500 KVA',
     summary:
@@ -133,110 +145,120 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
 ];
 
-const SERVICE_IMG = '/src/assets/images/service_dg_maintenance_1795960737181.jpg';
+const CATEGORIES: ServiceCategory[] = [
+  'All',
+  'Rental & Sales',
+  'Service & AMC',
+  'Installation & Testing',
+];
 
 export function ServicesPage({
   onSelectRequirementAndGoToForm,
   onOpenAdmin,
   onBackHome,
 }: ServicesPageProps) {
-  const [imgError, setImgError] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>('All');
+
+  const visibleServices =
+    activeCategory === 'All'
+      ? SERVICE_CATALOG
+      : SERVICE_CATALOG.filter((item) => item.category === activeCategory);
 
   return (
     <div className="flex-1 bg-slate-50">
-      {/* Services Hero Banner */}
+      {/* Compact Services Page Header */}
       <section className="bg-[#0A192F] text-white border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7">
-              <p className="text-xs sm:text-sm font-medium text-orange-400 tracking-wide mb-3">
-                GC POWER SOLUTION &middot; Services Directory &middot; 5 KVA to 500 KVA
-              </p>
-              <h1
-                style={{ textWrap: 'balance' }}
-                className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.08]"
-              >
-                Industrial Generator Services, Maintenance &amp; Rental Solutions
-              </h1>
-              <p className="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                From compact 5 KVA rental units to 500 KVA industrial power plants, our field
-                engineers handle preventive maintenance, breakdown repairs, AMCs, installations,
-                and load bank testing.
-              </p>
-
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <button
-                  type="button"
-                  onClick={() => onSelectRequirementAndGoToForm('Diesel Generator Service & Repair')}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>Book Service Enquiry</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-                <a
-                  href={`tel:${COMPANY_PHONE_DISPLAY}`}
-                  className="inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/25 rounded-md transition-colors whitespace-nowrap shrink-0"
-                >
-                  <Phone className="w-4 h-4 text-orange-400" aria-hidden="true" />
-                  <span className="font-mono-tabular">Call {COMPANY_PHONE_DISPLAY}</span>
-                </a>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300 mb-2">
                 <button
                   type="button"
                   onClick={onBackHome}
-                  className="px-4 py-3 text-sm font-medium text-slate-300 hover:text-white underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 text-orange-400 hover:text-orange-300 font-medium cursor-pointer"
                 >
-                  Open Enquiry Form
+                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Home</span>
                 </button>
+                <span className="text-slate-600">/</span>
+                <span className="text-slate-200">Services List</span>
               </div>
+              <h1
+                style={{ textWrap: 'balance' }}
+                className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]"
+              >
+                GC POWER SOLUTION &mdash; Complete Service List
+              </h1>
+              <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
+                9 specialized diesel generator services covering 5 KVA to 500 KVA maintenance,
+                repairs, AMCs, installations, load testing, and 5 KVA to 62 KVA silent DG rentals.
+              </p>
             </div>
 
-            <div className="lg:col-span-5">
-              <div className="aspect-[4/3] rounded-lg overflow-hidden border border-slate-700 bg-slate-900">
-                {!imgError ? (
-                  <img
-                    src={SERVICE_IMG}
-                    alt="GC POWER SOLUTION technician diagnosing commercial diesel generator engine and AMF panel"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgError(true)}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center p-6 text-center text-slate-300 text-sm">
-                    Certified DG Engineering &amp; Diagnostics (5 KVA – 500 KVA)
-                  </div>
-                )}
-              </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={`tel:${COMPANY_PHONE_DISPLAY}`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-white/10 hover:bg-white/15 border border-white/25 rounded-md transition-colors whitespace-nowrap"
+              >
+                <Phone className="w-4 h-4 text-orange-400" aria-hidden="true" />
+                <span className="font-mono-tabular">Call {COMPANY_PHONE_DISPLAY}</span>
+              </a>
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-md transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                <span>WhatsApp Desk</span>
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Complete 9-Service Catalog */}
-      <section className="py-14 sm:py-16 bg-slate-50">
+      {/* Complete 9-Service List (Immediately Visible Above the Fold) */}
+      <section className="py-10 sm:py-12 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-5 border-b border-slate-200">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-5 border-b border-slate-200">
             <div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#0A192F]">
-                Specialized Power Services
+              <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A192F]">
+                Service Directory ({visibleServices.length})
               </h2>
-              <p className="mt-1.5 text-sm sm:text-base text-slate-600">
-                Select any service below to launch the enquiry form pre-configured for your
-                requirement.
+              <p className="mt-1 text-sm text-slate-600">
+                Select any service from the list below to open its enquiry form directly.
               </p>
             </div>
-            <a
-              href={getWhatsAppUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#16A34A] hover:bg-[#15803D] rounded-md transition-colors whitespace-nowrap shrink-0"
+
+            <div
+              role="tablist"
+              aria-label="Filter service list by category"
+              className="flex flex-wrap gap-2"
             >
-              <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              <span>Chat on WhatsApp</span>
-            </a>
+              {CATEGORIES.map((category) => {
+                const isSelected = activeCategory === category;
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onClick={() => setActiveCategory(category)}
+                    className={`px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-md border transition-colors cursor-pointer whitespace-nowrap ${
+                      isSelected
+                        ? 'bg-[#0A192F] text-white border-[#0A192F]'
+                        : 'bg-white text-slate-700 border-slate-300 hover:border-slate-400'
+                    }`}
+                  >
+                    {category}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SERVICE_CATALOG.map((service) => (
+            {visibleServices.map((service) => (
               <article
                 key={service.requirement}
                 className="bg-white border border-slate-200 rounded-lg p-6 flex flex-col justify-between hover:border-slate-300 transition-colors"
@@ -244,7 +266,7 @@ export function ServicesPage({
                 <div>
                   <div className="flex items-center justify-between text-xs text-slate-500">
                     <span className="font-mono-tabular font-semibold text-orange-600">
-                      {service.code}
+                      {service.code} &middot; {service.category}
                     </span>
                     <span className="font-mono-tabular font-medium text-slate-600">
                       {service.range}
