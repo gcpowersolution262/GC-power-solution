@@ -10,34 +10,16 @@ import { RentalFleetPage } from './components/RentalFleetPage.tsx';
 import { ServicesPage } from './components/ServicesPage.tsx';
 import { WhatsAppFloat } from './components/WhatsAppFloat.tsx';
 import type { GeneratorCapacity, RequirementType } from './types/enquiry.ts';
-
-type AppView = 'public' | 'services' | 'fleet' | 'enquiry' | 'contact' | 'admin';
+import {
+  applyDocumentSeo,
+  getSeoForView,
+  resolveViewFromLocation,
+  type AppView,
+} from './utils/seo.ts';
 
 function getInitialView(): AppView {
   if (typeof window === 'undefined') return 'public';
-  const path = window.location.pathname.toLowerCase();
-  const hash = window.location.hash.toLowerCase();
-  if (path === '/admin' || path === '/staff' || hash === '#admin' || hash === '#staff') {
-    return 'admin';
-  }
-  if (path === '/services' || hash === '#services') {
-    return 'services';
-  }
-  if (path === '/rental-fleet' || path === '/fleet' || hash === '#rental-fleet' || hash === '#fleet') {
-    return 'fleet';
-  }
-  if (
-    path === '/enquiry' ||
-    path === '/enquiry-form' ||
-    hash === '#enquiry' ||
-    hash === '#enquiry-form'
-  ) {
-    return 'enquiry';
-  }
-  if (path === '/contact' || hash === '#contact') {
-    return 'contact';
-  }
-  return 'public';
+  return resolveViewFromLocation(window.location.pathname, window.location.hash);
 }
 
 export default function App() {
@@ -46,6 +28,10 @@ export default function App() {
     'Diesel Generator Rental'
   );
   const [selectedCapacity, setSelectedCapacity] = useState<GeneratorCapacity>('25 KVA');
+
+  useEffect(() => {
+    applyDocumentSeo(activeView);
+  }, [activeView]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -57,18 +43,7 @@ export default function App() {
 
   const syncUrlForView = (view: AppView) => {
     if (typeof window === 'undefined') return;
-    const targetPath =
-      view === 'services'
-        ? '/services'
-        : view === 'fleet'
-          ? '/rental-fleet'
-          : view === 'enquiry'
-            ? '/enquiry'
-            : view === 'contact'
-              ? '/contact'
-              : view === 'admin'
-                ? '/admin'
-                : '/';
+    const targetPath = getSeoForView(view).path;
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }

@@ -22,6 +22,7 @@ import type {
   StaffRole,
   UploadedPhotoMeta,
 } from './src/types/enquiry.ts';
+import { injectSeoIntoHtml } from './src/utils/seo.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1647,6 +1648,35 @@ async function startServer(): Promise<void> {
         next();
         return;
       }
+
+      const isPageRequest =
+        req.method === 'GET' &&
+        !req.path.startsWith('/@') &&
+        !req.path.startsWith('/src/') &&
+        !req.path.startsWith('/node_modules/') &&
+        path.extname(req.path) === '';
+
+      if (isPageRequest) {
+        try {
+          const vite = await vitePromise;
+          const htmlPath = path.resolve(__dirname, 'index.html');
+          let template = await fsp.readFile(htmlPath, 'utf8');
+          template = await vite.transformIndexHtml(req.originalUrl, template);
+          template = injectSeoIntoHtml(template, req.path);
+          res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
+          return;
+        } catch (err) {
+          try {
+            const vite = await vitePromise;
+            vite.ssrFixStacktrace(err as Error);
+          } catch {
+            // ignore
+          }
+          next(err);
+          return;
+        }
+      }
+
       try {
         const vite = await vitePromise;
         vite.middlewares(req, res, next);
@@ -1654,33 +1684,18 @@ async function startServer(): Promise<void> {
         next(err);
       }
     });
-
-    app.use('*', async (req: Request, res: Response, next: NextFunction) => {
-      if (req.originalUrl.startsWith('/api')) {
-        next();
-        return;
-      }
-      try {
-        const vite = await vitePromise;
-        const htmlPath = path.resolve(__dirname, 'index.html');
-        let template = await fsp.readFile(htmlPath, 'utf8');
-        template = await vite.transformIndexHtml(req.originalUrl, template);
-        res.status(200).set({ 'Content-Type': 'text/html' }).end(template);
-      } catch (err) {
-        try {
-          const vite = await vitePromise;
-          vite.ssrFixStacktrace(err as Error);
-        } catch {
-          // ignore
-        }
-        next(err);
-      }
-    });
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req: Request, res: Response) => {
-      res.sendFile(path.resolve(distDir, 'index.html'));
+    const distHtmlPath = path.resolve(distDir, 'index.html');
+    app.use(express.static(distDir, { index: false }));
+    app.get('*', async (req: Request, res: Response, next: NextFunction) => {
+      try {
+        const rawHtml = await fsp.readFile(distHtmlPath, 'utf8');
+        const html = injectSeoIntoHtml(rawHtml, req.path);
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(html);
+      } catch (err) {
+        next(err);
+      }
     });
   }
 
