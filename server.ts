@@ -22,7 +22,7 @@ import type {
   StaffRole,
   UploadedPhotoMeta,
 } from './src/types/enquiry.ts';
-import { injectSeoIntoHtml } from './src/utils/seo.ts';
+import { buildRobotsTxt, buildSitemapXml, injectSeoIntoHtml } from './src/utils/seo.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -677,6 +677,26 @@ async function startServer(): Promise<void> {
 
   const app = express();
   app.use(express.json({ limit: '14mb' }));
+
+  app.get('/robots.txt', (_req: Request, res: Response) => {
+    res
+      .status(200)
+      .set({
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+      })
+      .send(buildRobotsTxt());
+  });
+
+  app.get('/sitemap.xml', (_req: Request, res: Response) => {
+    res
+      .status(200)
+      .set({
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600',
+      })
+      .send(buildSitemapXml());
+  });
 
   app.get('/api/health', async (_req: Request, res: Response) => {
     const supabase = getSupabaseClient();

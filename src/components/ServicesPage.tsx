@@ -30,9 +30,9 @@ const SERVICE_CATALOG: ServiceItem[] = [
     code: '01',
     category: 'Rental & Sales',
     requirement: 'Diesel Generator Rental',
-    range: '5 KVA – 62 KVA',
+    range: '5 KVA – 62.5 KVA',
     summary:
-      'Acoustic silent and open DG sets for daily, weekly, monthly, or yearly deployment with optional operator and fuel packages.',
+      'Acoustic silent and open DG sets for daily, weekly, monthly, or yearly deployment across Bangalore with optional operator and fuel packages.',
     deliverables: [
       'CPCB-compliant silent canopies',
       'With or without operator & diesel',
@@ -43,12 +43,12 @@ const SERVICE_CATALOG: ServiceItem[] = [
     code: '02',
     category: 'Service & AMC',
     requirement: 'Diesel Generator Service & Repair',
-    range: '5 KVA – 500 KVA',
+    range: '5 KVA – 1500 KVA',
     summary:
-      'Complete engine, alternator, battery, fuel system, cooling system, and AMF control panel servicing and fault repair.',
+      'Diesel Generator Maintenance, B-Check, C-Check, top and major Overhauling, alternator repair, and AMF panel servicing for 5 KVA, 500 KVA, 1000 KVA, 1250 KVA, up to 1500 KVA DG sets all over Bangalore.',
     deliverables: [
-      'A / B / C scheduled preventive checks',
-      'Engine top & major overhauling',
+      'Scheduled A-Check, B-Check & C-Check servicing',
+      'Engine top & major Overhauling up to 1500 KVA',
       'Alternator rewinding & AVR calibration',
     ],
   },
@@ -56,22 +56,22 @@ const SERVICE_CATALOG: ServiceItem[] = [
     code: '03',
     category: 'Service & AMC',
     requirement: 'Annual Maintenance Contract (AMC)',
-    range: '5 KVA – 500 KVA',
+    range: '5 KVA – 1500 KVA',
     summary:
-      'Structured monthly, bi-monthly, quarterly, or half-yearly preventive contracts for single or multi-DG industrial plants.',
+      'Structured Annual Maintenance Contracts (AMC) for 5 KVA, 500 KVA, 1000 KVA, 1250 KVA, up to 1500 KVA DG sets all over Bangalore with priority breakdown support.',
     deliverables: [
-      'Scheduled inspection & oil/filter logs',
-      'Priority emergency breakdown SLA',
-      'Comprehensive & non-comprehensive plans',
+      'B-Check & C-Check preventive oil/filter logs',
+      'Priority emergency breakdown SLA in Bangalore',
+      'Comprehensive & non-comprehensive AMC plans',
     ],
   },
   {
     code: '04',
     category: 'Installation & Testing',
     requirement: 'DG Installation & Commissioning',
-    range: '5 KVA – 500 KVA',
+    range: '5 KVA – 1500 KVA',
     summary:
-      'End-to-end mechanical and electrical installation including concrete foundation, exhaust piping, earthing, and AMF synchronization.',
+      'End-to-end mechanical and electrical installation across Bangalore including concrete foundation, exhaust piping, earthing, and AMF synchronization.',
     deliverables: [
       'Exhaust chimney & acoustic ducting',
       'Dual body & neutral copper earthing',
@@ -82,9 +82,9 @@ const SERVICE_CATALOG: ServiceItem[] = [
     code: '05',
     category: 'Installation & Testing',
     requirement: 'DG Shifting & Transportation',
-    range: '5 KVA – 500 KVA',
+    range: '5 KVA – 1500 KVA',
     summary:
-      'Safe crane rigging, hydraulic lifting, insured transport, and re-commissioning when relocating generator sets between sites.',
+      'Safe crane rigging, hydraulic lifting, insured transport, and re-commissioning when relocating 5 KVA to 1500 KVA generator sets across Bangalore and Karnataka.',
     deliverables: [
       'Site survey & rigging clearance',
       'Disconnect, transport & re-leveling',
@@ -95,9 +95,9 @@ const SERVICE_CATALOG: ServiceItem[] = [
     code: '06',
     category: 'Installation & Testing',
     requirement: 'DG Load Testing',
-    range: '5 KVA – 500 KVA',
+    range: '5 KVA – 1500 KVA',
     summary:
-      'Controlled resistive load bank testing to eliminate wet-stacking, verify rated KVA output, and certify standby readiness.',
+      'Controlled resistive load bank testing for 5 KVA to 1500 KVA DG sets across Bangalore to eliminate wet-stacking, verify rated output, and certify standby readiness.',
     deliverables: [
       'Step-load 25% to 100% profiling',
       'Voltage, frequency & thermal logging',
@@ -108,12 +108,12 @@ const SERVICE_CATALOG: ServiceItem[] = [
     code: '07',
     category: 'Service & AMC',
     requirement: 'DG Spare Parts Supply',
-    range: 'All Major OEMs',
+    range: '5 KVA – 1500 KVA',
     summary:
-      'Genuine OEM oil/fuel/air filters, V-belts, AVR boards, battery chargers, coolant hoses, and digital AMF controllers.',
+      'Genuine OEM oil/fuel/air filters for B-Check and C-Check servicing, V-belts, AVR boards, battery chargers, coolant hoses, and digital AMF controllers.',
     deliverables: [
       'Kirloskar, Cummins & Perkins spares',
-      'AMF controllers & changeover relays',
+      'B-Check & C-Check filter kits up to 1500 KVA',
       'Lubricants, coolants & starter batteries',
     ],
   },
@@ -121,28 +121,42 @@ const SERVICE_CATALOG: ServiceItem[] = [
     code: '08',
     category: 'Service & AMC',
     requirement: 'Emergency Breakdown Service',
-    range: '24/7 Dispatch',
+    range: '24/7 Bangalore',
     summary:
-      'Rapid field technician response for sudden power failures, starting faults, low oil pressure trips, and alternator failures.',
+      'Rapid field technician dispatch all over Bangalore for sudden power failures, starting faults, low oil pressure trips, and alternator failures up to 1500 KVA.',
     deliverables: [
-      'Fast on-site fault diagnostics',
+      'Fast on-site fault diagnostics across Bangalore',
       'Temporary standby rental backup option',
-      'Urgent battery & fuel line recovery',
+      'Urgent battery, starter & fuel line recovery',
     ],
   },
   {
     code: '09',
     category: 'Rental & Sales',
     requirement: 'DG Set Sales & Purchase',
-    range: '5 KVA – 500 KVA',
+    range: '5 KVA – 1500 KVA',
     summary:
-      'Supply of certified silent diesel generator sets and transparent evaluation for purchasing surplus or used commercial units.',
+      'Supply of certified silent diesel generator sets and transparent evaluation for purchasing surplus or used commercial units across Bangalore.',
     deliverables: [
       'Load-tested & inspected units',
       'Fair valuation for used DG buyback',
-      'Commissioning & warranty support',
+      'Commissioning & AMC support',
     ],
   },
+];
+
+const HIGH_CAPACITY_RATINGS = [
+  '625 KVA',
+  '750 KVA',
+  '825 KVA',
+  '1000 KVA',
+  '1250 KVA',
+  '1500 KVA',
+] as const;
+
+const SERVICED_KVA_RATINGS = [
+  ...GENERATOR_CAPACITIES.filter((c) => c !== 'Other'),
+  ...HIGH_CAPACITY_RATINGS,
 ];
 
 const CATEGORIES: ServiceCategory[] = [
@@ -187,11 +201,13 @@ export function ServicesPage({
                 style={{ textWrap: 'balance' }}
                 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]"
               >
-                GC POWER SOLUTION &mdash; Complete Service List
+                5 KVA to 1500 KVA Diesel Generator Service, Overhauling &amp; AMC
               </h1>
               <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
-                9 specialized diesel generator services covering 5 KVA to 500 KVA maintenance,
-                repairs, AMCs, installations, load testing, and 5 KVA to 62 KVA silent DG rentals.
+                We provide Diesel Generator Maintenance, B-Check, C-Check, Overhauling, load
+                testing, and Annual Maintenance Contracts (AMC) for 5 KVA, 500 KVA, 1000 KVA,
+                1250 KVA, up to 1500 KVA DG sets all over Bangalore, plus 5 KVA to 62.5 KVA silent
+                generator rentals.
               </p>
             </div>
 
@@ -333,14 +349,15 @@ export function ServicesPage({
 
           <div className="lg:col-span-7">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A192F]">
-              Serviced KVA Ratings (5 KVA to 500 KVA)
+              Serviced KVA Ratings (5 KVA to 1500 KVA)
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Rental fleet available from 5 KVA to 62 KVA; service, repair, AMC, and load testing
-              covered across all ratings below.
+              Diesel Generator Maintenance, B-Check, C-Check, Overhauling, load testing, and Annual
+              Maintenance Contracts (AMC) for 5 KVA, 500 KVA, 1000 KVA, 1250 KVA, up to 1500 KVA DG
+              sets all over Bangalore (silent rental fleet 5 KVA – 62.5 KVA).
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {GENERATOR_CAPACITIES.filter((c) => c !== 'Other').map((cap) => (
+              {SERVICED_KVA_RATINGS.map((cap) => (
                 <span
                   key={cap}
                   className="font-mono-tabular text-xs font-medium text-slate-700 bg-slate-50 border border-slate-200 rounded px-2.5 py-1.5"

@@ -27,9 +27,9 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
     canonicalUrl: `${SITE_ORIGIN}/services`,
     title: 'Diesel Generator Rental, Repair & AMC in Bangalore',
     description:
-      '5kVA to 125kVA DG Rent, B-check servicing, load testing, repair, and AMC packages in Bangalore by GC Power Solution. Call 08310787170.',
+      '5 KVA to 1500 KVA DG Service, B-Check, C-Check, Overhauling & AMC across Bangalore by GC Power Solution. Call 08310787170.',
     keywords:
-      'Diesel Generator Service Bangalore, DG Set B-Check Servicing, Generator Load Bank Testing, DG Overhauling Repair, Generator AMC Packages Bangalore',
+      '5 KVA to 1500 KVA Diesel Generator Service Bangalore, DG Set B-Check Service, DG Set C-Check Service, Generator AMC Packages Bangalore, Industrial DG Overhauling & Load Testing',
     robots: 'index, follow',
   },
   fleet: {
@@ -221,3 +221,53 @@ export function applyDocumentSeo(view: AppView): void {
   upsertMetaTag('name', 'twitter:title', seo.title);
   upsertMetaTag('name', 'twitter:description', seo.description);
 }
+
+const SITEMAP_CONFIG: Partial<
+  Record<AppView, { changefreq: 'daily' | 'weekly' | 'monthly'; priority: string }>
+> = {
+  public: { changefreq: 'weekly', priority: '1.0' },
+  services: { changefreq: 'weekly', priority: '0.9' },
+  fleet: { changefreq: 'weekly', priority: '0.9' },
+  enquiry: { changefreq: 'monthly', priority: '0.8' },
+  contact: { changefreq: 'monthly', priority: '0.8' },
+};
+
+export function buildSitemapXml(lastmod = new Date().toISOString().split('T')[0]): string {
+  const entries = (Object.entries(ROUTE_SEO) as Array<[AppView, RouteSeoMeta]>)
+    .filter(([, meta]) => !meta.robots.toLowerCase().includes('noindex'))
+    .map(([view, meta]) => {
+      const cfg = SITEMAP_CONFIG[view] ?? { changefreq: 'monthly', priority: '0.7' };
+      const loc = escapeHtmlText(meta.canonicalUrl);
+      const safeLastmod = escapeHtmlText(lastmod);
+      return [
+        '  <url>',
+        `    <loc>${loc}</loc>`,
+        `    <lastmod>${safeLastmod}</lastmod>`,
+        `    <changefreq>${cfg.changefreq}</changefreq>`,
+        `    <priority>${cfg.priority}</priority>`,
+        '  </url>',
+      ].join('\n');
+    });
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries,
+    '</urlset>',
+    '',
+  ].join('\n');
+}
+
+export function buildRobotsTxt(): string {
+  return [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /admin',
+    'Disallow: /staff',
+    'Disallow: /api/',
+    '',
+    `Sitemap: ${SITE_ORIGIN}/sitemap.xml`,
+    '',
+  ].join('\n');
+}
+
