@@ -228,7 +228,7 @@ export function ContactPage({ onOpenEnquiry, onOpenAdmin, onBackHome }: ContactP
                 <div className="py-3 flex items-center justify-between gap-4">
                   <dt className="text-slate-600">Service &amp; AMC Range</dt>
                   <dd className="font-mono-tabular font-semibold text-[#0A192F]">
-                    5 KVA – 500 KVA
+                    5 KVA - 1500 KVA
                   </dd>
                 </div>
               </dl>

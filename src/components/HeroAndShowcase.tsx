@@ -65,7 +65,7 @@ export function HeroAndShowcase({ onSelectRequirementAndScroll }: HeroAndShowcas
               hospitals, and construction sites. Silent DG sets on rent from{' '}
               <span className="font-semibold text-white">5 KVA to 62 KVA</span> and complete service,
               repair, and AMC support from{' '}
-              <span className="font-semibold text-white">5 KVA to 500 KVA</span>.
+              <span className="font-semibold text-white">5 KVA to 1500 KVA</span>.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -105,7 +105,7 @@ export function HeroAndShowcase({ onSelectRequirementAndScroll }: HeroAndShowcas
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
             <div className="py-6 sm:pr-6">
               <div className="font-mono-tabular text-2xl font-semibold text-[#0A192F]">
-                5 – 500 KVA
+                5 – 1500 KVA
               </div>
               <div className="mt-1 text-sm text-slate-600">
                 Generator Service, Repair &amp; AMC Capacity
@@ -224,7 +224,7 @@ export function HeroAndShowcase({ onSelectRequirementAndScroll }: HeroAndShowcas
               <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="text-xs font-medium text-slate-500">
-                    02. Engineering &amp; AMC &middot; 5 KVA to 500 KVA
+                    02. Engineering &amp; AMC &middot; 5 KVA to 1500 KVA
                   </div>
                   <h3 className="mt-2 font-display text-2xl font-bold text-[#0A192F]">
                     Multi-Brand Service, Repair &amp; Annual Maintenance

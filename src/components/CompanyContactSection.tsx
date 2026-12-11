@@ -22,9 +22,9 @@ export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProp
               Diesel Generator Rental | Service | Repair | AMC | Installation
             </p>
             <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
-              Generator Solutions from 5 KVA to 500 KVA. Silent &amp; Open Diesel Generator Rental
-              available from 5 KVA to 62 KVA with rapid site dispatch, operator support, load
-              testing, and preventive maintenance.
+              Generator Service &amp; AMC from 5 KVA to 1500 KVA. Silent &amp; Open Diesel Generator
+              Rental available from 5 KVA to 62 KVA with rapid site dispatch, operator support,
+              load testing, and preventive maintenance.
             </p>
           </div>
 

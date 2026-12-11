@@ -781,7 +781,7 @@ export function EnquiryForm({
                 03. Generator Capacity
               </h3>
               <p className="text-sm text-slate-600 mt-0.5">
-                Service &amp; AMC covered from 5 KVA to 500 KVA. Standard DG rental fleet available
+                Service &amp; AMC covered from 5 KVA to 1500 KVA. Standard DG rental fleet available
                 from 5 KVA to 62 KVA.
               </p>
             </div>
@@ -1075,7 +1075,7 @@ export function EnquiryForm({
                 </h3>
                 <p className="text-sm text-slate-600 mt-0.5">
                   Share generator make, serial details, fault symptoms, and photos for fast
-                  diagnostic dispatch (5 KVA to 500 KVA).
+                  diagnostic dispatch (5 KVA to 1500 KVA).
                 </p>
               </div>
 
@@ -1356,7 +1356,7 @@ export function EnquiryForm({
                 </h3>
                 <p className="text-sm text-slate-600 mt-0.5">
                   Scheduled preventive maintenance plans for single or multi-DG industrial plants
-                  (5 KVA to 500 KVA).
+                  (5 KVA to 1500 KVA).
                 </p>
               </div>
 

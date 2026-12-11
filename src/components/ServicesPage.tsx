@@ -145,19 +145,7 @@ const SERVICE_CATALOG: ServiceItem[] = [
   },
 ];
 
-const HIGH_CAPACITY_RATINGS = [
-  '625 KVA',
-  '750 KVA',
-  '825 KVA',
-  '1000 KVA',
-  '1250 KVA',
-  '1500 KVA',
-] as const;
-
-const SERVICED_KVA_RATINGS = [
-  ...GENERATOR_CAPACITIES.filter((c) => c !== 'Other'),
-  ...HIGH_CAPACITY_RATINGS,
-];
+const SERVICED_KVA_RATINGS = GENERATOR_CAPACITIES.filter((c) => c !== 'Other');
 
 const CATEGORIES: ServiceCategory[] = [
   'All',

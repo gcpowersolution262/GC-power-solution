@@ -39,6 +39,12 @@ export const GENERATOR_CAPACITIES = [
   '400 KVA',
   '450 KVA',
   '500 KVA',
+  '625 KVA',
+  '750 KVA',
+  '825 KVA',
+  '1000 KVA',
+  '1250 KVA',
+  '1500 KVA',
   'Other',
 ] as const;
 
