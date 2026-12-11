@@ -19,27 +19,27 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
     description:
       'Industrial Diesel Generator Rental (5 KVA to 500 KVA), Service, Repair & AMC support by GC POWER SOLUTION in Bangalore. Call 08310787170 for enquiries.',
     keywords:
-      'Diesel Generator Service Bangalore, DG Set Service Bangalore, Generator Maintenance AMC, Industrial Generator Hire, GC Power Solution',
+      'Diesel Generator Service Bangalore, DG Set Service Bangalore, Generator Maintenance AMC, Industrial Generator Hire',
     robots: 'index, follow',
   },
   services: {
     path: '/services',
     canonicalUrl: `${SITE_ORIGIN}/services`,
-    title: 'Diesel Generator Service, Repair & AMC Services in Bangalore | GC Power Solution',
+    title: 'Diesel Generator Rental, Repair & AMC in Bangalore',
     description:
-      'Explore 5 KVA to 125 KVA diesel generator rental, B-check servicing, load testing, repair, and AMC packages in Bangalore by GC Power Solution. Call 08310787170.',
+      '5kVA to 125kVA DG Rent, B-check servicing, load testing, repair, and AMC packages in Bangalore by GC Power Solution. Call 08310787170.',
     keywords:
-      'Diesel Generator Service Bangalore, DG Set B-Check Servicing, Generator Load Bank Testing, DG Overhauling Repair, Generator AMC Packages Bangalore, GC Power Solution',
+      'Diesel Generator Service Bangalore, DG Set B-Check Servicing, Generator Load Bank Testing, DG Overhauling Repair, Generator AMC Packages Bangalore',
     robots: 'index, follow',
   },
   fleet: {
     path: '/rental-fleet',
     canonicalUrl: `${SITE_ORIGIN}/rental-fleet`,
-    title: 'Silent Diesel Generator Rental Fleet (5 KVA – 62.5 KVA) in Bangalore | GC Power Solution',
+    title: 'Silent Diesel Generator Rental (5–62.5 KVA) Bangalore',
     description:
       'Browse ready-to-dispatch silent diesel generators from 5 KVA to 62.5 KVA for construction, commercial, and industrial hire in Bangalore. Call 08310787170.',
     keywords:
-      'Industrial Generator Hire Bangalore, Silent DG Set Rental 5 KVA to 62.5 KVA, Commercial Generator Hire, Construction Power Backup Rental, GC Power Solution',
+      'Industrial Generator Hire Bangalore, Silent DG Set Rental 5 KVA to 62.5 KVA, Commercial Generator Hire, Construction Power Backup Rental',
     robots: 'index, follow',
   },
   enquiry: {
@@ -49,7 +49,7 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
     description:
       'Submit your diesel generator rental, emergency breakdown repair, spare parts, or AMC enquiry online with GC Power Solution Bangalore. Fast dispatch at 08310787170.',
     keywords:
-      'Diesel Generator Enquiry Bangalore, DG Rental Quote, Generator Repair Booking, AMC Quotation Bangalore, Emergency DG Service Request, GC Power Solution',
+      'Diesel Generator Enquiry Bangalore, DG Rental Quote, Generator Repair Booking, AMC Quotation Bangalore, Emergency DG Service Request',
     robots: 'index, follow',
   },
   contact: {
@@ -59,7 +59,7 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
     description:
       'Contact GC Power Solution at 35/3, 2nd Cross Rd, Kamakshipalya, Bengaluru for 24/7 DG breakdown dispatch, generator rentals, and AMC support. Call 08310787170.',
     keywords:
-      'GC Power Solution Contact Bangalore, Kamakshipalya DG Service Center, 24/7 Generator Breakdown Phone, Bangalore DG Workshop Address',
+      'DG Service Center Contact Bangalore, Kamakshipalya DG Service Center, 24/7 Generator Breakdown Phone, Bangalore DG Workshop Address',
     robots: 'index, follow',
   },
   admin: {
@@ -69,7 +69,7 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
     description:
       'Authorized staff portal for managing GC Power Solution generator rental, repair, and AMC customer enquiries in Bangalore.',
     keywords:
-      'GC Power Solution Staff Portal, DG Enquiry Management, Dispatch Admin Panel',
+      'DG Service Staff Portal, DG Enquiry Management, Dispatch Admin Panel, Bangalore DG Operations',
     robots: 'noindex, nofollow',
   },
 };
