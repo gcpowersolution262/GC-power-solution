@@ -29,7 +29,7 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
     description:
       '5 KVA to 1500 KVA DG Service, B-Check, C-Check, Overhauling & AMC across Bangalore by GC Power Solution. Call 08310787170.',
     keywords:
-      '5 KVA to 1500 KVA Diesel Generator Service Bangalore, DG Set B-Check Service, DG Set C-Check Service, Generator AMC Packages Bangalore, Industrial DG Overhauling & Load Testing',
+      '5 KVA to 1500 KVA Diesel Generator Service Bangalore, DG Set B-Check Service, DG Set C-Check Service, Generator AMC Packages Bangalore, Industrial DG Overhauling & Load Testing, Tata Generator Service Bangalore, Cooper DG Repair Bangalore, Eicher Generator AMC, Greaves DG Service',
     robots: 'index, follow',
   },
   fleet: {
@@ -37,9 +37,9 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
     canonicalUrl: `${SITE_ORIGIN}/rental-fleet`,
     title: 'Silent Diesel Generator Rental (5–62.5 KVA) Bangalore',
     description:
-      'Browse ready-to-dispatch silent diesel generators from 5 KVA to 62.5 KVA for construction, commercial, and industrial hire in Bangalore. Call 08310787170.',
+      'Rent small portable petrol generators (5, 7.5, 10 kVA) & silent diesel generators (up to 62.5 kVA) in Bangalore for interior work, construction & events.',
     keywords:
-      'Industrial Generator Hire Bangalore, Silent DG Set Rental 5 KVA to 62.5 KVA, Commercial Generator Hire, Construction Power Backup Rental',
+      'Small Petrol Generator Rental Bangalore, Portable Petrol Generator Hire, 5 kVA Generator Rent Bangalore, 7.5 kVA Generator Hire, 10 kVA Generator Rental, Generator for Interior Work Bangalore, Small Generator for Construction Site, Silent DG Set Rental 5 kVA to 62.5 kVA, Single Phase Generator Rent Bangalore',
     robots: 'index, follow',
   },
   enquiry: {

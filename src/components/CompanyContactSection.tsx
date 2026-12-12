@@ -10,7 +10,15 @@ interface CompanyContactSectionProps {
 }
 
 const BANGALORE_SERVICE_AREAS = [
-  'Peenya',
+  'Kamakshipalya',
+  'Rajajinagar',
+  'Rajajinagar Industrial Area',
+  'Vijayanagar',
+  'Yeshwanthpur',
+  'Peenya Industrial Area',
+  'Magadi Road',
+  'Nagarbhavi',
+  'Kengeri',
   'Electronic City',
   'Whitefield',
   'Bommasandra',
@@ -22,6 +30,15 @@ const BANGALORE_SERVICE_AREAS = [
   'Jigani',
   'Marathahalli',
   'Outer Ring Road',
+  'Indiranagar',
+  'HSR Layout',
+  'Jayanagar',
+  'JP Nagar',
+  'Banashankari',
+  'Devanahalli',
+  'Malleshwaram',
+  'Mysore Road',
+  'All Over Bangalore (24/7 Dispatch)',
 ] as const;
 
 export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProps) {
@@ -50,15 +67,22 @@ export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProp
               <div className="text-xs font-semibold text-slate-300 mb-3">
                 Areas We Serve in Bangalore
               </div>
-              <div className="flex flex-wrap gap-2">
-                {BANGALORE_SERVICE_AREAS.map((area) => (
-                  <span
-                    key={area}
-                    className="px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-800/80 border border-slate-700/80 rounded"
-                  >
-                    {area}
-                  </span>
-                ))}
+              <div className="flex flex-wrap gap-1.5">
+                {BANGALORE_SERVICE_AREAS.map((area) => {
+                  const isAllBangalore = area.startsWith('All Over Bangalore');
+                  return (
+                    <span
+                      key={area}
+                      className={`px-2 py-1 text-[11px] sm:text-xs font-medium rounded border ${
+                        isAllBangalore
+                          ? 'text-[#FBBF24] bg-amber-500/10 border-amber-500/30 font-semibold'
+                          : 'text-slate-200 bg-slate-800/80 border-slate-700/80'
+                      }`}
+                    >
+                      {area}
+                    </span>
+                  );
+                })}
               </div>
             </div>
           </div>

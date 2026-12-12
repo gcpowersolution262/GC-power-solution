@@ -15,6 +15,7 @@ type FleetTier = 'All' | 'Compact (5 – 15 KVA)' | 'Mid-Range (20 – 30 KVA)' 
 interface FleetUnit {
   code: string;
   capacity: GeneratorCapacity;
+  displayTitle?: string;
   tier: Exclude<FleetTier, 'All'>;
   phase: string;
   enclosure: string;
@@ -26,40 +27,46 @@ const RENTAL_FLEET_CATALOG: FleetUnit[] = [
   {
     code: 'DG-01',
     capacity: '5 KVA',
+    displayTitle: '5 KVA Small Petrol & Diesel Generator',
     tier: 'Compact (5 – 15 KVA)',
-    phase: 'Single Phase',
-    enclosure: 'Silent / Portable',
-    idealFor: 'Retail outlets, clinics, site cabins, and residential backup power.',
+    phase: 'Portable Single-Phase',
+    enclosure: 'Small Petrol / Silent Diesel',
+    idealFor:
+      'Small Petrol Generator and Portable Single-Phase Generator ideal for Interior Design & Carpentry Work, Small Construction Sites, Shops, and Events across Bangalore.',
     highlights: [
-      'Compact footprint for tight spaces',
-      'Low diesel consumption & quiet operation',
-      'Daily, weekly & monthly hire available',
+      'Small Petrol Generator & silent diesel options',
+      'Portable single-phase power for hand tools & lights',
+      'Daily, weekly & monthly hire across Bangalore',
     ],
   },
   {
     code: 'DG-02',
     capacity: '7.5 KVA',
+    displayTitle: '7.5 KVA Portable Petrol & Diesel Generator',
     tier: 'Compact (5 – 15 KVA)',
-    phase: 'Single Phase',
-    enclosure: 'Silent Canopy',
-    idealFor: 'Small offices, bank ATMs, pharmacies, and light commercial loads.',
+    phase: 'Portable Single-Phase',
+    enclosure: 'Small Petrol / Silent Canopy',
+    idealFor:
+      'Portable Single-Phase Generator and Small Petrol Generator suited for Interior Design & Carpentry Work, Small Construction Sites, Shops, Events, and ATMs in Bangalore.',
     highlights: [
-      'Acoustic weather-resistant enclosure',
-      'Voltage-regulated power for sensitive IT',
-      'Fast delivery across Bengaluru',
+      'Available in Small Petrol Generator & diesel models',
+      'Steady single-phase voltage for saws, drills & lights',
+      'Fast doorstep delivery across Bangalore',
     ],
   },
   {
     code: 'DG-03',
     capacity: '10 KVA',
+    displayTitle: '10 KVA Petrol & Diesel Generator',
     tier: 'Compact (5 – 15 KVA)',
-    phase: 'Single / Three Phase',
-    enclosure: 'Silent Canopy',
-    idealFor: 'Dental clinics, diagnostic labs, cafés, and field project offices.',
+    phase: 'Portable Single-Phase / 3-Phase',
+    enclosure: 'Small Petrol / Silent Canopy',
+    idealFor:
+      'Small Petrol Generator and Portable Single-Phase Generator built for Small Construction Sites, Interior Design & Carpentry Work, Shops, Clinics, and Events in Bangalore.',
     highlights: [
-      'Available in 1-phase & 3-phase models',
-      'With or without operator support',
-      'Quick cable & changeover hookup',
+      'Small Petrol Generator & silent diesel choices',
+      'Portable single-phase & three-phase output models',
+      'Quick cable hookup with optional operator support',
     ],
   },
   {
@@ -213,12 +220,23 @@ export function RentalFleetPage({
                 style={{ textWrap: 'balance' }}
                 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.08]"
               >
-                GC POWER SOLUTION &mdash; DG Rental Fleet List
+                Small Portable Petrol &amp; Silent Diesel Generator Rental in Bangalore
               </h1>
               <p className="mt-2 text-sm sm:text-base text-slate-300 max-w-2xl">
-                Acoustic silent and open diesel generator sets from 5 KVA to 62.5 KVA available for
-                daily, weekly, monthly, or yearly rental with optional operator, fuel, transport, and
-                site installation.
+                Rent a <strong className="font-semibold text-white">Small Petrol Generator</strong>{' '}
+                or{' '}
+                <strong className="font-semibold text-white">
+                  Portable Single-Phase Generator
+                </strong>{' '}
+                (5, 7.5, and 10 kVA) alongside silent diesel generators up to 62.5 kVA across
+                Bangalore &mdash; ideal for{' '}
+                <strong className="font-semibold text-white">
+                  Interior Design &amp; Carpentry Work
+                </strong>
+                , <strong className="font-semibold text-white">Small Construction Sites</strong>,{' '}
+                <strong className="font-semibold text-white">Shops</strong>, and{' '}
+                <strong className="font-semibold text-white">Events</strong> with flexible daily,
+                weekly, and monthly plans.
               </p>
             </div>
 
@@ -301,7 +319,7 @@ export function RentalFleetPage({
                   </div>
 
                   <h3 className="mt-2 font-display text-3xl font-bold text-[#0A192F] font-mono-tabular">
-                    {unit.capacity} Diesel Generator
+                    {unit.displayTitle ?? `${unit.capacity} Diesel Generator`}
                   </h3>
 
                   <p className="mt-2 text-sm text-slate-600 leading-relaxed">{unit.idealFor}</p>

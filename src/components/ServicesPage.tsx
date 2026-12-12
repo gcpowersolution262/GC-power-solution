@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, MessageCircle, Phone } from 'lucide-react';
 import {
   GENERATOR_CAPACITIES,
-  GENERATOR_MAKES,
   type RequirementType,
 } from '../types/enquiry.ts';
 import { COMPANY_PHONE_DISPLAY, getWhatsAppUrl } from '../utils/whatsapp.ts';
@@ -146,6 +145,24 @@ const SERVICE_CATALOG: ServiceItem[] = [
 ];
 
 const SERVICED_KVA_RATINGS = GENERATOR_CAPACITIES.filter((c) => c !== 'Other');
+
+const SUPPORTED_GENERATOR_MAKES = [
+  'Kirloskar (KOEL)',
+  'Cummins',
+  'Mahindra Powerol',
+  'Ashok Leyland',
+  'Tata Motors (Tata DG)',
+  'Cooper Corporation',
+  'Perkins',
+  'Caterpillar (CAT)',
+  'Greaves Cotton',
+  'Eicher Engines',
+  'Baudouin',
+  'Volvo Penta',
+  'MTU',
+  'Stamford / Leroy-Somer (Alternators)',
+  'Honda & Birla Ecogen (Portable Petrol Generators)',
+] as const;
 
 const CATEGORIES: ServiceCategory[] = [
   'All',
@@ -315,19 +332,21 @@ export function ServicesPage({
       {/* Supported Brands & KVA Range */}
       <section className="py-12 bg-white border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A192F]">
               Supported Generator Makes
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Our service engineers carry diagnostic tooling and OEM-grade spares for all leading
-              commercial and industrial DG brands.
+              Our service engineers carry diagnostic tooling and OEM-grade spares for all major
+              Indian and global diesel, alternator, and portable petrol generator brands.
             </p>
-            <div className="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-              {GENERATOR_MAKES.filter((m) => m !== 'Other').map((make) => (
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {SUPPORTED_GENERATOR_MAKES.map((make, idx) => (
                 <div
                   key={make}
-                  className="px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-md text-sm font-semibold text-[#0A192F]"
+                  className={`px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-md text-sm font-semibold text-[#0A192F] ${
+                    idx >= SUPPORTED_GENERATOR_MAKES.length - 2 ? 'sm:col-span-2' : ''
+                  }`}
                 >
                   {make}
                 </div>
@@ -335,7 +354,7 @@ export function ServicesPage({
             </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0A192F]">
               Serviced KVA Ratings (5 KVA to 1500 KVA)
             </h2>

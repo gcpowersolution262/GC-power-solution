@@ -1,10 +1,15 @@
 import { useEffect, useState } from 'react';
 import { AdminDashboard } from './components/AdminDashboard.tsx';
+import {
+  BrandsWeServiceSection,
+  EmergencyFaqSection,
+} from './components/BrandsAndEmergencyFaq.tsx';
 import { CompanyContactSection } from './components/CompanyContactSection.tsx';
 import { ContactPage } from './components/ContactPage.tsx';
 import { EnquiryForm } from './components/EnquiryForm.tsx';
 import { EnquiryPage } from './components/EnquiryPage.tsx';
 import { HeroAndShowcase } from './components/HeroAndShowcase.tsx';
+import { HomepageFaqSection } from './components/HomepageFaqSection.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { QuickFinderAndTrust } from './components/QuickFinderAndTrust.tsx';
 import { RentalFleetPage } from './components/RentalFleetPage.tsx';
@@ -93,6 +98,9 @@ export default function App() {
       {activeView === 'public' && (
         <main className="flex-1">
           <HeroAndShowcase onSelectRequirementAndScroll={handleSelectRequirementAndScroll} />
+          <BrandsWeServiceSection
+            onSelectRequirementAndScroll={handleSelectRequirementAndScroll}
+          />
           <QuickFinderAndTrust onOpenDetailedForm={handleSelectRequirementAndScroll} />
           <EnquiryForm
             selectedRequirement={selectedRequirement}
@@ -100,6 +108,8 @@ export default function App() {
             selectedCapacity={selectedCapacity}
             onChangeCapacity={setSelectedCapacity}
           />
+          <EmergencyFaqSection />
+          <HomepageFaqSection />
           <CompanyContactSection onOpenAdmin={() => handleNavigateView('admin')} />
         </main>
       )}

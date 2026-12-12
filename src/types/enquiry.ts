@@ -55,8 +55,16 @@ export const GENERATOR_MAKES = [
   'Cummins',
   'Mahindra',
   'Ashok Leyland',
+  'Tata Motors',
+  'Cooper Corporation',
   'Perkins',
   'CAT',
+  'Greaves Cotton',
+  'Eicher',
+  'Baudouin',
+  'Volvo Penta',
+  'MTU',
+  'Honda / Birla Petrol',
   'Other',
 ] as const;
 
