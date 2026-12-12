@@ -9,44 +9,79 @@ interface CompanyContactSectionProps {
   onOpenAdmin?: () => void;
 }
 
+const BANGALORE_SERVICE_AREAS = [
+  'Peenya',
+  'Electronic City',
+  'Whitefield',
+  'Bommasandra',
+  'Bidadi',
+  'Yelahanka',
+  'Koramangala',
+  'Hebbal',
+  'Nelamangala',
+  'Jigani',
+  'Marathahalli',
+  'Outer Ring Road',
+] as const;
+
 export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProps) {
   return (
-    <footer id="contact" className="no-print bg-[#0A192F] text-white border-t border-slate-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <footer
+      id="contact"
+      className="no-print bg-[#0F172A] text-white border-t border-slate-800 pb-24 md:pb-14"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-6">
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
               GC POWER SOLUTION
             </h2>
-            <p className="mt-2 text-base font-medium text-orange-400">
-              Diesel Generator Rental | Service | Repair | AMC | Installation
+            <p className="mt-2 text-base font-medium text-[#FBBF24]">
+              Diesel Generator Rental (5–62.5 kVA) | Service, Repair &amp; AMC (5–1500 kVA)
             </p>
             <p className="mt-4 text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
-              Generator Service &amp; AMC from 5 KVA to 1500 KVA. Silent &amp; Open Diesel Generator
-              Rental available from 5 KVA to 62 KVA with rapid site dispatch, operator support,
-              load testing, and preventive maintenance.
+              Silent &amp; Open Diesel Generator Rental from 5 kVA to 62.5 kVA and multi-brand DG
+              Set Maintenance, B-Check, C-Check, Overhauling, and AMC support from 5 kVA to 1500
+              kVA across Bengaluru.
             </p>
+
+            {/* Areas We Serve Across Bangalore */}
+            <div className="mt-7 pt-6 border-t border-slate-800/90">
+              <div className="text-xs font-semibold text-slate-300 mb-3">
+                Areas We Serve in Bangalore
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {BANGALORE_SERVICE_AREAS.map((area) => (
+                  <span
+                    key={area}
+                    className="px-2.5 py-1 text-xs font-medium text-slate-200 bg-slate-800/80 border border-slate-700/80 rounded"
+                  >
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="border border-slate-800 bg-[#0F2342]/70 rounded-lg p-5">
+            <div className="border border-slate-800 bg-slate-900/70 rounded-lg p-5">
               <div className="text-xs font-medium text-slate-400">Direct Telephone Desk</div>
               <a
                 href={`tel:${COMPANY_PHONE_DISPLAY}`}
-                className="mt-2 flex items-center gap-2.5 text-xl font-semibold text-white hover:text-orange-400 transition-colors font-mono-tabular"
+                className="mt-2 flex items-center gap-2.5 text-xl font-semibold text-white hover:text-[#FBBF24] transition-colors font-mono-tabular"
               >
-                <Phone className="w-5 h-5 text-orange-500 shrink-0" aria-hidden="true" />
+                <Phone className="w-5 h-5 text-[#F59E0B] shrink-0" aria-hidden="true" />
                 <span>Call Us: {COMPANY_PHONE_SHORT}</span>
               </a>
               <p className="mt-1.5 text-xs text-slate-400 font-mono-tabular">
-                Alternate Dial: {COMPANY_PHONE_DISPLAY}
+                Direct Dial: {COMPANY_PHONE_DISPLAY}
               </p>
             </div>
 
-            <div className="border border-slate-800 bg-[#0F2342]/70 rounded-lg p-5">
+            <div className="border border-slate-800 bg-slate-900/70 rounded-lg p-5">
               <div className="text-xs font-medium text-slate-400">Instant WhatsApp Desk</div>
               <a
-                href={getWhatsAppUrl()}
+                href={getWhatsAppUrl('Hi GC Power Solution, I need a quote for DG Rental/Service')}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-2 flex items-center gap-2.5 text-xl font-semibold text-white hover:text-emerald-400 transition-colors font-mono-tabular"
@@ -55,15 +90,17 @@ export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProp
                 <span>WhatsApp: {COMPANY_PHONE_SHORT}</span>
               </a>
               <p className="mt-1.5 text-xs text-slate-400">
-                Fast quotation &amp; emergency breakdown coordination
+                Fast quotation &amp; 24/7 emergency breakdown dispatch
               </p>
             </div>
 
-            <div className="sm:col-span-2 border border-slate-800 bg-[#0F2342]/70 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="sm:col-span-2 border border-slate-800 bg-slate-900/70 rounded-lg p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-orange-500 shrink-0 mt-0.5" aria-hidden="true" />
+                <MapPin className="w-5 h-5 text-[#F59E0B] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
-                  <div className="text-xs font-medium text-slate-400">Office &amp; Service Center Location</div>
+                  <div className="text-xs font-medium text-slate-400">
+                    Office &amp; Service Center Location
+                  </div>
                   <address className="mt-1 not-italic text-sm sm:text-base font-medium text-white leading-relaxed">
                     35/3, 2nd Cross Rd, Kamakshipalya, Bengaluru, Karnataka 560079
                   </address>
@@ -85,7 +122,7 @@ export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProp
           <div className="flex flex-wrap items-center gap-4">
             <span>&copy; {new Date().getFullYear()} GC POWER SOLUTION. All rights reserved.</span>
             <span className="inline-flex items-center gap-1.5 text-slate-400">
-              <MapPin className="w-3.5 h-3.5 text-orange-500" aria-hidden="true" />
+              <MapPin className="w-3.5 h-3.5 text-[#F59E0B]" aria-hidden="true" />
               <span>35/3, 2nd Cross Rd, Kamakshipalya, Bengaluru, Karnataka 560079</span>
             </span>
           </div>
@@ -96,7 +133,7 @@ export function CompanyContactSection({ onOpenAdmin }: CompanyContactSectionProp
               onClick={onOpenAdmin}
               className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors cursor-pointer"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#FBBF24]" aria-hidden="true" />
               <span>Admin Panel</span>
             </button>
           )}

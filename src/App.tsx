@@ -6,6 +6,7 @@ import { EnquiryForm } from './components/EnquiryForm.tsx';
 import { EnquiryPage } from './components/EnquiryPage.tsx';
 import { HeroAndShowcase } from './components/HeroAndShowcase.tsx';
 import { Navbar } from './components/Navbar.tsx';
+import { QuickFinderAndTrust } from './components/QuickFinderAndTrust.tsx';
 import { RentalFleetPage } from './components/RentalFleetPage.tsx';
 import { ServicesPage } from './components/ServicesPage.tsx';
 import { WhatsAppFloat } from './components/WhatsAppFloat.tsx';
@@ -92,6 +93,7 @@ export default function App() {
       {activeView === 'public' && (
         <main className="flex-1">
           <HeroAndShowcase onSelectRequirementAndScroll={handleSelectRequirementAndScroll} />
+          <QuickFinderAndTrust onOpenDetailedForm={handleSelectRequirementAndScroll} />
           <EnquiryForm
             selectedRequirement={selectedRequirement}
             onChangeRequirement={setSelectedRequirement}

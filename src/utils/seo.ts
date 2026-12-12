@@ -15,11 +15,11 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
   public: {
     path: '/',
     canonicalUrl: `${SITE_ORIGIN}/`,
-    title: 'GC POWER SOLUTION — Diesel Generator Rental & Service',
+    title: 'Diesel Generator Rental (5-62.5 kVA) & Service (5-1500 kVA) in Bangalore | GC POWER SOLUTION',
     description:
-      'Industrial Diesel Generator Service, Repair & AMC (5 KVA to 1500 KVA) and Silent DG Rental in Bangalore by GC POWER SOLUTION. Call 08310787170.',
+      'Diesel Generator Rental (5 to 62.5 kVA) & DG Set Service, Repair & AMC (5 to 1500 kVA) across Bangalore. Call GC POWER SOLUTION at 08310787170.',
     keywords:
-      'Diesel Generator Service Bangalore, DG Set Service Bangalore, Generator Maintenance AMC, Industrial Generator Hire',
+      'Diesel Generator Rental Bangalore, 5 kVA to 62.5 kVA Generator Rent Bangalore, Silent DG Set Hire Bangalore, Diesel Generator Service Bangalore, 5 kVA to 1500 kVA DG Service Bangalore, Generator Maintenance AMC Bangalore, 24/7 Generator Repair Bangalore',
     robots: 'index, follow',
   },
   services: {
