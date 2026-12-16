@@ -15,21 +15,21 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
   public: {
     path: '/',
     canonicalUrl: `${SITE_ORIGIN}/`,
-    title: 'Diesel Generator Rental (5-62.5 kVA) & Service (5-1500 kVA) in Bangalore | GC POWER SOLUTION',
+    title: 'Generator Service, Repair & AMC in Bangalore | GC Power Solution',
     description:
-      'Diesel Generator Rental (5 to 62.5 kVA) & DG Set Service, Repair & AMC (5 to 1500 kVA) across Bangalore. Call GC POWER SOLUTION at 08310787170.',
+      'GC Power Solution provides diesel generator service, DG set repair, breakdown complaint support, preventive maintenance and AMC for 5–1500 kVA generators across Bengaluru. Call 8310787170.',
     keywords:
-      'Diesel Generator Rental Bangalore, 5 kVA to 62.5 kVA Generator Rent Bangalore, Silent DG Set Hire Bangalore, Diesel Generator Service Bangalore, 5 kVA to 1500 kVA DG Service Bangalore, Generator Maintenance AMC Bangalore, 24/7 Generator Repair Bangalore',
+      'Generator Service in Bangalore, Generator Repair Bangalore, DG Set Service Bangalore, Generator AMC Bangalore, DG Maintenance Bangalore, Generator Breakdown Service Bangalore, Diesel Generator Repair Bangalore, DG Complaint Service Bengaluru',
     robots: 'index, follow',
   },
   services: {
     path: '/services',
     canonicalUrl: `${SITE_ORIGIN}/services`,
-    title: 'Diesel Generator Rental, Repair & AMC in Bangalore',
+    title: 'Diesel Generator Service, Repair & AMC in Bangalore | GC Power Solution',
     description:
-      '5 KVA to 1500 KVA DG Service, B-Check, C-Check, Overhauling & AMC across Bangalore by GC Power Solution. Call 08310787170.',
+      'Generator servicing, DG set repair, breakdown complaint handling, B-Check, C-Check, overhauling and AMC for 5–1500 kVA generators across Bengaluru. Call 8310787170.',
     keywords:
-      '5 KVA to 1500 KVA Diesel Generator Service Bangalore, DG Set B-Check Service, DG Set C-Check Service, Generator AMC Packages Bangalore, Industrial DG Overhauling & Load Testing, Tata Generator Service Bangalore, Cooper DG Repair Bangalore, Eicher Generator AMC, Greaves DG Service',
+      'Generator Service Bangalore, Diesel Generator Repair Bengaluru, DG Set B-Check, DG Set C-Check, Generator AMC Bangalore, DG Preventive Maintenance, Generator Breakdown Complaint Service, Industrial Generator Overhauling, DG Load Testing',
     robots: 'index, follow',
   },
   fleet: {
@@ -57,7 +57,7 @@ export const ROUTE_SEO: Record<AppView, RouteSeoMeta> = {
     canonicalUrl: `${SITE_ORIGIN}/contact`,
     title: 'Contact GC Power Solution Bangalore | Kamakshipalya DG Service Center',
     description:
-      'Contact GC Power Solution at 35/3, 2nd Cross Rd, Kamakshipalya, Bengaluru for 24/7 DG breakdown dispatch, generator rentals, and AMC support. Call 08310787170.',
+      'Contact GC Power Solution at 35/3, 2nd Cross Rd, Kamakshipalya, Bengaluru for generator service, DG set repair, breakdown complaints and AMC support. Call 8310787170.',
     keywords:
       'DG Service Center Contact Bangalore, Kamakshipalya DG Service Center, 24/7 Generator Breakdown Phone, Bangalore DG Workshop Address',
     robots: 'index, follow',
